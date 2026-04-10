@@ -1,6 +1,6 @@
 # CLAUDE Skills
 
-kjm이 만든 Claude Code 전용 스킬 모음입니다.
+KJM이 만든 Claude Code 전용 스킬 모음입니다.
 
 ## 설치
 
