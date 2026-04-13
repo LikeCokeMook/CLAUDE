@@ -1,6 +1,7 @@
 # CLAUDE Skills
 
-KJM이 만든 Claude Code 전용 스킬 모음입니다.
+Embedded 기반 F/W 를 위한 작업자동화 스킬입니다.
+추가로 Python PC App 도 지원가능.
 
 ## 설치
 
