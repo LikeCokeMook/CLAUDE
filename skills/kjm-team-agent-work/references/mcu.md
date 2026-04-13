@@ -100,6 +100,11 @@
 
 ## 4. 소스 파일 구성 순서
 
+### 인클루드 순서 규칙
+- **1순위**: 자기 헤더 (`#include "motor_driver.h"`)
+- **2순위**: 프로젝트 헤더 (`#include "device_setting.h"`, `#include "log.h"`)
+- **3순위**: 표준 라이브러리 (`#include <string.h>`, `#include <stdbool.h>`)
+
 ```c
 /* 1. 인클루드 (자기 헤더 → 프로젝트 헤더 → 표준 라이브러리) */
 #include "motor_driver.h"
