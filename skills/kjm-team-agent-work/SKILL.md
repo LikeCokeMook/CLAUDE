@@ -3,7 +3,7 @@ name: kjm-team-agent-work
 description: MCU/C 또는 Python 프로젝트에서 Research → Plan → 코드 작성 → 검증 → 완료 보고서까지 9단계 팀 에이전트 워크플로우를 수행한다. work.md 파일을 읽어 작업 내용을 파악한 후 진행한다.
 metadata:
   author: kjm
-  version: "1.1.0"
+  version: "1.1.1"
   domain: specialized
   triggers: kjm-team-agent-work
   role: specialist
