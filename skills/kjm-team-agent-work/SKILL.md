@@ -1,9 +1,9 @@
 ---
 name: kjm-team-agent-work
-description: MCU/C 또는 Python 프로젝트에서 Research → Plan → 코드 작성 → 검증 → 완료 보고서까지 9단계 팀 에이전트 워크플로우를 서브에이전트로 분산 실행한다. work.md 파일을 읽어 작업 내용을 파악한 후 진행한다.
+description: MCU/C, Python, 또는 일반 소프트웨어 프로젝트에서 Research → Plan → 코드 작성 → 검증 → 완료 보고서까지 9단계 팀 에이전트 워크플로우를 서브에이전트로 분산 실행한다. work.md 파일을 읽어 작업 내용을 파악한 후 진행한다.
 metadata:
   author: kjm
-  version: "1.2.1"
+  version: "1.3.0"
   domain: specialized
   triggers: kjm-team-agent-work
   role: specialist
@@ -13,7 +13,7 @@ metadata:
 
 # KJM Team Agent Work
 
-MCU/C 또는 Python 프로젝트의 기능 구현을 Research → Plan → 코드 작성 → 검증 → 완료 보고서까지 9단계로 수행하는 워크플로우. 본 스킬은 메인 컨텍스트 부하를 줄이기 위해 단계별로 서브에이전트(Agent 툴)를 사용한다.
+MCU/C, Python, 또는 일반 소프트웨어 프로젝트의 기능 구현을 Research → Plan → 코드 작성 → 검증 → 완료 보고서까지 9단계로 수행하는 워크플로우. 본 스킬은 메인 컨텍스트 부하를 줄이기 위해 단계별로 서브에이전트(Agent 툴)를 사용한다.
 
 언어: 모든 출력은 한국어로 작성한다.
 
@@ -44,6 +44,7 @@ MCU/C 또는 Python 프로젝트의 기능 구현을 Research → Plan → 코�
 | 계획 작성 방법 | `references/plan.md` | 2, 3, 4단계 (서브에이전트) |
 | MCU/C 코드 규칙 | `references/mcu.md` | 2, 5, 7단계 — MCU 프로젝트 (서브에이전트) |
 | Python 코드 규칙 | `references/python.md` | 2, 5, 7단계 — Python 프로젝트 (서브에이전트) |
+| 일반 소프트웨어 코드 규칙 | `references/general.md` | 2, 5, 7단계 — General 프로젝트 (서브에이전트) |
 
 ---
 
@@ -69,7 +70,7 @@ MCU/C 또는 Python 프로젝트의 기능 구현을 Research → Plan → 코�
 > - 기존 코드 분석이 필요 없는 신규 작업이면 "신규작업" 문구를 추가 (Research 단계 건너뜀)
 >
 > ## 프로젝트 타입
-> - MCU (STM32, FreeRTOS) / Python 중 선택
+> - MCU (STM32, FreeRTOS) / Python / General (그 외 일반 소프트웨어 — TypeScript, Go, Rust, Java 등) 중 선택
 >
 > ## 구현 상세 내용
 > 1. (상세 항목 1)
@@ -82,7 +83,7 @@ work.md를 Read한 후 메인은 다음 변수를 결정한다. 이후 모든 �
 |------|-----------|
 | `[작업루트]` | 프로젝트 루트 절대경로 |
 | `[작업명]` | work.md 첫 헤딩 또는 명시된 작업명에서 추출 (공백은 `_`로 치환) |
-| `[프로젝트타입]` | work.md "프로젝트 타입" 섹션에서 `MCU` 또는 `Python` 결정 |
+| `[프로젝트타입]` | work.md "프로젝트 타입" 섹션에서 `MCU`, `Python`, `General` 중 하나로 결정. 명시되지 않거나 MCU/Python 외 언어(TypeScript, Go, Rust, Java, C# 등)로 표기된 경우 `General`로 처리 |
 | `[산출물폴더]` | 프로젝트 루트에 `Markdown/` 폴더 존재 시 `<루트>/Markdown` 절대경로, 없으면 `<루트>` 절대경로 |
 | `[신규작업여부]` | work.md "구현 내용"에 "신규작업" 문구가 있으면 true, 없으면 false |
 
@@ -112,7 +113,7 @@ work.md를 Read한 후 메인은 다음 변수를 결정한다. 이후 모든 �
 
 1. 작업루트 절대경로: `[작업루트]`
 2. 작업명: `[작업명]`
-3. 프로젝트 타입: `[프로젝트타입]` (MCU / Python)
+3. 프로젝트 타입: `[프로젝트타입]` (MCU / Python / General)
 4. 산출물 폴더 절대경로: `[산출물폴더]`
 5. Read 대상 reference 파일 절대경로 목록 (해당 단계용)
 6. 직전 단계 산출물 파일 절대경로 (해당 시)
@@ -225,7 +226,10 @@ Agent({
 
 ## 5.2. [서브에이전트 / opus] Plan 작성
 - **호출 프롬프트 필수 포함 사항**:
-  - Read 대상: `references/plan.md`, 그리고 프로젝트 타입에 따라 `references/mcu.md` 또는 `references/python.md`
+  - Read 대상: `references/plan.md`, 그리고 프로젝트 타입에 따라 다음 파일 하나:
+    - `[프로젝트타입] == MCU` → `references/mcu.md`
+    - `[프로젝트타입] == Python` → `references/python.md`
+    - `[프로젝트타입] == General` → `references/general.md`
   - 직전 산출물: `[신규작업여부] == false` 인 경우 `Research_[작업명].md` 경로. `[신규작업여부] == true` 인 경우 보일러플레이트 6번(직전 산출물 경로) 항목은 "해당 없음 — work.md를 직접 참고"로 명시한다.
 - **수행 지시**: Plan_[작업명].md 작성. "수정 대상 파일" 테이블과 "구현 계획" 체크리스트 둘 다 포함.
 - **산출물**: `[산출물폴더]/Plan_[작업명].md`
@@ -255,11 +259,21 @@ FAIL → 수정 → 재검증 루프를 서브에이전트 내부에서 닫는�
 - Python 프로젝트 추가:
   - 예외 발생 지점 처리 포함.
   - 새 외부 라이브러리 사용 시 `requirements.txt` 반영.
+- General 프로젝트 추가:
+  - 예외/에러 발생 지점에 구체적 처리(타입별 catch, Result/Error 리턴) 명시.
+  - 새 외부 라이브러리 사용 시 패키지 매니페스트(`package.json`, `go.mod`, `Cargo.toml`, `pom.xml`, `*.csproj` 등) 반영 명시.
+  - 동시성/비동기 코드(`async/await`, goroutine, thread, Promise 등) 사용 시 공유 상태 보호 메커니즘(mutex, channel, atomic 등) 명시.
+  - 시스템 경계(사용자 입력, 외부 API, 파일 I/O)에서 입력 검증/sanitize 위치 명시.
+  - 민감 정보(비밀번호, 토큰, API 키)는 환경 변수/시크릿 관리 도구로 처리하도록 명시 (코드에 하드코딩 금지).
+  - 정적 타입 언어(TS, Go, Rust, Java, C# 등)인 경우 public API 시그니처에 타입 명시.
 
 ## 5.5. [서브에이전트 / sonnet] 코드 작성
 - **호출 프롬프트 필수 포함 사항**:
   - `Plan_[작업명].md` 경로 — **읽기 + 체크리스트 업데이트하여 동일 경로에 저장** 권한 명시.
-  - 프로젝트 타입에 따른 `references/mcu.md` 또는 `references/python.md` Read 지시.
+  - 프로젝트 타입에 따른 reference 파일 Read 지시:
+    - `[프로젝트타입] == MCU` → `references/mcu.md`
+    - `[프로젝트타입] == Python` → `references/python.md`
+    - `[프로젝트타입] == General` → `references/general.md`
 - **수행 지시**:
   - Plan의 "구현 계획" 체크리스트 순서대로 코드를 작성한다.
   - 서로 독립적인 파일은 서브에이전트 내부에서 병렬 작성 가능.
@@ -274,6 +288,7 @@ FAIL → 코드 수정 → 재검증 루프를 서브에이전트 내부에서 �
 - 시그니처 일치 확인:
   - MCU/C: 선언부(`.h`), 정의부(`.c`), 호출부의 파라미터 타입·개수·리턴 타입 완전 일치.
   - Python: 함수 타입 힌트 ↔ 호출부 인자 일치, ABC/Protocol ↔ 구현 일치.
+  - General: 정적 타입 언어인 경우 선언부(인터페이스/추상클래스/타입 정의) ↔ 구현부 ↔ 호출부의 타입 완전 일치. 동적 타입 언어인 경우 인자 개수와 의미 일치 확인.
 - Plan 명시 초기화 호출이 올바른 위치(main / 태스크 시작부 / 모듈 init)에 존재.
 - Plan 명시 include/import 실제 추가 확인.
 - Plan 명시 extern 선언 실제 추가 확인 (MCU).
@@ -314,6 +329,30 @@ FAIL → 코드 수정 → 재검증 루프를 서브에이전트 내부에서 �
 - 파일 읽기/쓰기 시 `encoding="utf-8"` 명시.
 - 변경 가능한 전역 변수 사용 금지(설정 상수 제외).
 
+### 일반 소프트웨어 프로젝트 (General)
+> 아래 항목 중 프로젝트 성격상 해당하지 않는 것(예: DB 미사용 → SQL 항목, 외부 입력 없음 → 입력 검증 항목, 언어가 해당 문법 미지원 → wildcard import 항목 등)은 `[N/A]`로 기록하고 통과시킨다.
+
+- 파일 구성 순서: 모듈 docstring/주석 → import(표준 → 서드파티 → 내부 모듈, 그룹별 빈 줄 분리) → 로거 초기화 → 상수/타입/인터페이스 정의 → 구현 → export 또는 진입점.
+- 명명 규칙: 언어 관용 컨벤션 준수 — 클래스/타입 `PascalCase`, 상수 `UPPER_SNAKE_CASE`, 함수/변수는 언어별 관용(`camelCase` 또는 `snake_case`). 프로젝트 내 기존 파일과 일관되게 작성.
+- 부울 변수/함수는 `is`, `has`, `can`, `should` 접두사 사용.
+- 모듈 단위 logger 초기화가 모든 새 모듈에 존재 (예: `const logger = getLogger(...)`).
+- 표준 출력(`console.log`, `fmt.Println`, `System.out.println`, `print` 등) 대신 logger 사용. 디버깅용 임시 출력은 모두 제거.
+- public API(함수/클래스/메서드)에 언어별 표준 docstring/doc comment 작성 (JSDoc, Go doc comment, Rustdoc, Javadoc, XML 주석 등).
+- 정적 타입 언어(TS, Go, Rust, Java, C#, Swift, Kotlin)인 경우 public API 시그니처에 타입 명시. `any`, `interface{}`, `Object` 등 회피 가능한 곳에서 사용 없음.
+- 하드코딩 값(매직 넘버/문자열)이 설정 모듈(`config.ts`, `config.go` 등) 또는 명명된 상수로 분리.
+- 환경별 민감 정보(비밀번호, API 키, 토큰)는 환경 변수 또는 `.env`(gitignore)로 처리. 코드/설정 파일에 하드코딩 없음.
+- 포괄 catch 없음 (예: `catch (Exception)`, `catch(e)` 후 무시), 예외 삼킴 없음 (빈 catch 블록 금지). 구체적 예외 타입을 잡거나 rethrow.
+- Wildcard import 없음 (`import *`, `using namespace std;` 등).
+- 리소스(파일, 네트워크 커넥션, DB 핸들) 사용 시 언어별 자동 정리 패턴 사용 — JS/TS `try/finally` 또는 `using`, Go `defer`, Rust `Drop`, Java `try-with-resources`, C# `using`.
+- 함수 길이 50줄, 중첩 3단계 이내, 파라미터 5개 이내. 초과 시 분리 또는 옵션 객체화.
+- 파일 읽기/쓰기 시 인코딩(UTF-8) 명시 (해당 언어/플랫폼에서 필요한 경우).
+- 변경 가능한 전역 변수 사용 금지(설정 상수, 싱글톤 등 의도적 패턴 제외).
+- 사용자 입력/외부 API 응답에 대한 검증이 시스템 경계에서 수행됨.
+- SQL 쿼리는 파라미터화(prepared statement) 사용. 문자열 concat으로 쿼리 조립 없음.
+- 민감 정보(비밀번호, 토큰)가 로그/에러 메시지/API 응답에 노출되지 않음.
+- 새 외부 라이브러리 사용 시 패키지 매니페스트(`package.json`, `go.mod`, `Cargo.toml`, `pom.xml`, `*.csproj` 등)에 반영되고 락 파일 갱신.
+- Dead code(사용하지 않는 import, 변수, 함수, 주석 처리된 코드 블록) 없음.
+
 ## 5.8. [메인 컨텍스트] /simplify 최종 정리
 - **실행 주체**: 메인 컨텍스트가 직접 `/simplify` 스킬을 호출한다. 서브에이전트로 위임 금지.
 - **대상**: `Plan_[작업명].md`의 "수정 대상 파일" 테이블에 나열된 파일.
@@ -325,7 +364,10 @@ FAIL → 코드 수정 → 재검증 루프를 서브에이전트 내부에서 �
   - 변경된 파일 목록
   - Plan 검증 결과 요약 (3, 4단계)
   - 코드 검증 결과 요약 (6, 7단계)
-  - 빌드/동작 확인 결과 (MCU 프로젝트는 CLI 빌드 불가 시 생략 가능)
+  - 빌드/동작 확인 결과
+    - MCU 프로젝트: CLI 빌드 불가 시 생략 가능
+    - Python 프로젝트: `python -m py_compile` 또는 단위 테스트 실행 결과
+    - General 프로젝트: 빌드/타입체크(`tsc`, `go build`, `cargo build`, `mvn compile`, `dotnet build` 등) 및 린터/포매터(`eslint`, `gofmt`, `clippy`, `prettier` 등) 실행 결과 — 프로젝트에 설정된 도구만 실행. 도구 미설정 시 "해당 없음" 명시
   - 주의사항 또는 후속 작업
 - **저장 경로**: `[산출물폴더]/Done_[작업명].md`
 

@@ -10,7 +10,7 @@
 - 프로젝트 루트의 디렉토리 구조를 파악한다
 - 빌드 시스템 / 설정 파일을 확인한다
 - CLAUDE.md, README 등 프로젝트 설명 문서가 있으면 먼저 읽는다
-- **프로젝트 유형을 판별한다** (일반 소프트웨어 / MCU 베어메탈 / MCU + RTOS)
+- **프로젝트 유형을 판별한다** (일반 소프트웨어 / Python / MCU 베어메탈 / MCU + RTOS)
 
 ### Step 2: 깊이 있는 코드 읽기
 - 관련 폴더를 **매우 상세히** 읽는다
@@ -40,7 +40,7 @@
 ## 개요
 - 분석 목적: (왜 이 분석을 수행했는가)
 - 분석 범위: (어떤 파일/모듈을 분석했는가)
-- 프로젝트 유형: (일반 소프트웨어 / MCU 베어메탈 / MCU + RTOS)
+- 프로젝트 유형: (일반 소프트웨어 / Python / MCU 베어메탈 / MCU + RTOS)
 
 ## 구조 요약
 - 관련 파일 목록과 각 파일의 역할
@@ -102,7 +102,7 @@
 
 > 해당 프로젝트 유형에 맞는 항목을 내부적으로 확인한다. Research_[작업명].md에 관련 내용을 포함하여 기술한다.
 
-### 일반 소프트웨어 (웹, 앱, 스크립트 등)
+### 일반 소프트웨어 / General (웹, 앱, 라이브러리, CLI 도구 등 — TypeScript, Go, Rust, Java, C# 등)
 
 추가 확인 사항:
 - ⬜ API 엔드포인트 / 라우팅 구조
@@ -110,7 +110,27 @@
 - ⬜ 외부 의존성 (패키지 매니저, 서드파티 API)
 - ⬜ 환경별 설정 분기 (dev / staging / prod)
 - ⬜ 테스트 구조 및 커버리지
-- ⬜ 비동기 처리 흐름 (Promise, async/await, 콜백 등)
+- ⬜ 비동기 처리 흐름 (Promise, async/await, 콜백, goroutine, 채널 등)
+- ⬜ 빌드/번들링 설정 (Webpack, Vite, esbuild, Cargo, Gradle 등)
+- ⬜ 타입 시스템 활용 정도 (정적 타입 언어인 경우)
+- ⬜ 동시성/병렬 처리 메커니즘 (mutex, channel, Promise, Task 등)
+- ⬜ 인증/권한 구조 (JWT, 세션, OAuth 등 — 해당 시)
+- ⬜ 로깅/모니터링 인프라 (logger, APM, structured logging 등)
+
+### Python
+
+추가 확인 사항:
+- ⬜ 진입점 구조 (`main.py`, `if __name__ == "__main__"`, CLI 인자 처리)
+- ⬜ 모듈/패키지 구성 (`__init__.py`, 디렉토리 구조)
+- ⬜ 외부 의존성 (`requirements.txt`, `setup.py`/`pyproject.toml`)
+- ⬜ 가상환경(venv) 구조 및 사용 여부
+- ⬜ 설정값 위치 (`config.py`, `.env`, 환경 변수)
+- ⬜ 로거 초기화 패턴 (`get_logger(__name__)`)
+- ⬜ 타입 힌트 사용 정도 및 mypy/pyright 설정 여부
+- ⬜ 예외 처리 패턴 (구체적 예외 타입, 예외 전파 흐름)
+- ⬜ 비동기 처리 흐름 (asyncio, await, threading, multiprocessing — 해당 시)
+- ⬜ 시리얼/하드웨어 통신 패턴 (MCU 연동 스크립트인 경우)
+- ⬜ 테스트 구조 (`tests/` 디렉토리, pytest/unittest 설정)
 
 ### MCU / 임베디드 공통 (베어메탈 + RTOS 공통)
 
