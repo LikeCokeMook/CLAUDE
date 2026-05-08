@@ -3,7 +3,7 @@ name: kjm-team-agent-work
 description: MCU/C, Python, 또는 일반 소프트웨어 프로젝트에서 Research → Plan → 코드 작성 → 검증 → 완료 보고서까지 9단계 팀 에이전트 워크플로우를 서브에이전트로 분산 실행한다. work.md 파일을 읽어 작업 내용을 파악한 후 진행한다.
 metadata:
   author: kjm
-  version: "1.3.0"
+  version: "1.3.1"
   domain: specialized
   triggers: kjm-team-agent-work
   role: specialist
@@ -109,8 +109,9 @@ work.md를 Read한 후 메인은 다음 변수를 결정한다. 이후 모든 �
 
 # 4. 호출 보일러플레이트
 
-모든 `Agent` 호출의 `prompt`에는 아래 8개 항목을 빠짐없이 포함한다 (서브에이전트는 cold start로 시작하므로 자기완결적이어야 한다).
+모든 `Agent` 호출의 `prompt`에는 아래 9개 항목을 빠짐없이 포함한다 (서브에이전트는 cold start로 시작하므로 자기완결적이어야 한다).
 
+0. 언어 지시: `[언어] 모든 생각, 분석, 출력은 반드시 한국어로 작성한다.` — prompt 맨 첫 줄에 위치
 1. 작업루트 절대경로: `[작업루트]`
 2. 작업명: `[작업명]`
 3. 프로젝트 타입: `[프로젝트타입]` (MCU / Python / General)
@@ -131,6 +132,8 @@ Agent({
   subagent_type: "general-purpose",
   model: "sonnet",
   prompt: `
+[언어] 모든 생각, 분석, 출력은 반드시 한국어로 작성한다.
+
 [역할] 너는 kjm-team-agent-work 워크플로우의 1단계 Research 서브에이전트다.
 
 [입력 변수]
@@ -165,6 +168,8 @@ Agent({
   subagent_type: "general-purpose",
   model: "opus",
   prompt: `
+[언어] 모든 생각, 분석, 출력은 반드시 한국어로 작성한다.
+
 [역할] 너는 kjm-team-agent-work 워크플로우의 6단계 코드 1차 검증 서브에이전트다.
 
 [입력 변수]
